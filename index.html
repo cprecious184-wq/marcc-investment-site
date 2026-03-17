@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcc Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    background: #0b1220;
+    color: white;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #020617;
+    height: 100vh;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+}
+
+.sidebar a {
+    display: block;
+    color: #94a3b8;
+    margin: 15px 0;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    color: white;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: #111827;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.value {
+    font-size: 2em;
+    color: #22c55e;
+}
+
+table {
+    width: 100%;
+}
+
+th, td {
+    padding: 10px;
+}
+
+.up { color: #22c55e; }
+.down { color: #ef4444; }
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Marcc</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Portfolio</a>
+    <a href="#">Markets</a>
+    <a href="#">Settings</a>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+    <h1>Investment Dashboard</h1>
+    <p>Broker: <strong>Madison Bennett</strong></p>
+</div>
+
+<div class="card">
+    <h3>Total Portfolio</h3>
+    <div class="value" id="portfolio">$1350</div>
+</div>
+
+<div class="card">
+    <h3>Assets</h3>
+    <table>
+        <tr>
+            <th>Asset</th>
+            <th>Price</th>
+            <th>Change</th>
+        </tr>
+
+        <tr>
+            <td>Oil (XOM)</td>
+            <td id="oil">$95</td>
+            <td id="oilC" class="up">+0%</td>
+        </tr>
+
+        <tr>
+            <td>Defence (LMT)</td>
+            <td id="def">$430</td>
+            <td id="defC" class="up">+0%</td>
+        </tr>
+    </table>
+</div>
+
+</div>
+
+<script>
+function update() {
+    let oil = 90 + Math.random() * 10;
+    let def = 420 + Math.random() * 20;
+
+    let oc = (Math.random()*4-2).toFixed(2);
+    let dc = (Math.random()*4-2).toFixed(2);
+
+    document.getElementById("oil").innerText = "$" + oil.toFixed(2);
+    document.getElementById("def").innerText = "$" + def.toFixed(2);
+
+    let o = document.getElementById("oilC");
+    let d = document.getElementById("defC");
+
+    o.innerText = oc + "%";
+    d.innerText = dc + "%";
+
+    o.className = oc >= 0 ? "up" : "down";
+    d.className = dc >= 0 ? "up" : "down";
+
+    let total = 1350 + (oc*5) + (dc*5);
+    document.getElementById("portfolio").innerText = "$" + total.toFixed(2);
+}
+
+setInterval(update, 2000);
+</script>
+
+</body>
+</html>
